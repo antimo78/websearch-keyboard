@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lWsK</title>
+    <style>
+        button{
+            background-color: #45d6a1; /* Green */
+            border: 1px solid red;
+            color: white;
+            width: 50px;
+            height: 33px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 18px; }
+    </style>
+</head>
+<body style="background-color: black;color: red;">
+    <h2  style="color: white;">WEBSEARCH KEYBOARD(light)</h2>
+    <h3 id="ip" style="color: aqua;"></h3>
+    <h2>
+        <input type="text" id="testo" style="font-size: 22px; background-color: darkgrey;">
+        <button onclick="invia(0)">BNG</button>
+        <button onclick="invia(1)">DD</button>
+        <button onclick="invia(2)">GOG</button>
+    </h2>
+    <h2 id="mostra"></h2>
+    <h3>Favorite: <button onclick="pref(0)">fav0</button></h3>
+    <h2>Onion site(TOR) : 
+        <input type="text" id="onion" style="font-size: 22px; background-color: darkgrey;" placeholder="copy your URL ONION">
+        <button onclick="invia(3)">ONI</button>
+    </h2>
+</body>
+<script>
+    //Choice and position of keys
+    const tastiera = ["W", "E", "R", "T", "Y", "U", "I", "O", "P", "*", 
+    "A", "S", "D", "F", "G", "H", "J", "K","L", "*", 
+    "X", "C", "V", "B", "N", "M", "spaz", "<--", "canc"]
+    
+    //Create Keyboard
+    var tasti ='';
+    for (let index = 0; index < tastiera.length; index++) {       
+        if(tastiera[index] == '*'){ tasti += "<br>"; // Wrap stitch
+        } else { // Draw Keys
+            tasti +="<button onclick=\"scrivi('"+tastiera[index]+"')\"> "+tastiera[index]+" </button>";
+        }
+    }
+    document.getElementById('mostra').innerHTML= tasti;
+
+    //Create key function
+    function scrivi(a){
+        var t = document.getElementById('testo').value.toLowerCase();     
+        if(a == 'canc'){ testo.value = ""; return; } 
+        if(a == 'spaz'){ testo.value = testo.value+"+"; return; }
+        if(a == '<--'){ testo.value = testo.value.substr(0, testo.value.length - 1); 
+        } else { testo.value=t+a.toLowerCase(); }
+    }
+        
+    //Create URL
+    function invia(a){ // url Customize
+        var url = "https://www.bing.com/search?q="; //value default (bing)
+        // value alternative
+        if(a==1){ url = "https://duckduckgo.com/?q="; } //
+        if(a==2){ url = "https://www.google.com/search?q=";} //
+        if(a==3){ //onion Customized
+            if(onion.value != ""){ 
+                url = "https://"+onion.value+".onion/?q=";
+                //alert(url);
+            }else{ alert("copy URL"); exit;}
+        }
+        //location.href= url+testo.value;
+        //alert(url+testo.value);
+        window.open(url+testo.value, '_blank');
+    }
+
+    //Check IP URL
+    function inviaip(a){
+        //location.href= "https://whatismyipaddress.com/ip/"+a;
+        window.open("https://whatismyipaddress.com/ip/"+a, '_blank');
+    }
+
+    //return you IP
+    async function getIP() {
+        try { const response = await fetch('https://api.ipify.org?format=json'); 
+            const data = await response.json();
+            document.getElementById('ip').innerHTML = data.ip +" <button onclick=\"inviaip('"+data.ip+"')\">check</button>";
+        } catch (error) { document.getElementById('ip').textContent = 'Unable to retrieve IP address.';}
+    } 
+    getIP();
+
+    //customize FAVORITE function
+    function pref(a){
+        testo.value = "";
+        onion.value = "duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad";
+        //Customize
+        if(a == ''){ } else { } 
+    }
+</script>
+</html>
